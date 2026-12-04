@@ -56,6 +56,19 @@ const findUserByEmail = async (email) => {
     return result.rows[0];
 };
 
+// Retrieve all registered users and their roles
+const getAllUsers = async () => {
+    const query = `
+        SELECT u.user_id, u.name, u.email, r.role_name
+        FROM users u
+        JOIN roles r ON u.role_id = r.role_id
+        ORDER BY u.user_id ASC
+    `;
+
+    const result = await db.query(query);
+
+    return result.rows;
+};
 // Verify a password against its stored hash
 const verifyPassword = async (password, passwordHash) => {
     return bcrypt.compare(password, passwordHash);
@@ -86,5 +99,6 @@ const authenticateUser = async (email, password) => {
 
 export {
     createUser,
-    authenticateUser
+    authenticateUser,
+    getAllUsers
 };

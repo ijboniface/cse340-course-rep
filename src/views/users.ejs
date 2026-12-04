@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+
+<main class="auth-page users-page">
+    <h1><%= title %></h1>
+
+    <p>View the accounts registered in the application and their assigned roles.</p>
+
+    <% if (users.length > 0) { %>
+        <div class="users-table-wrapper">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% users.forEach((listedUser) => { %>
+                        <tr>
+                            <td><%= listedUser.name %></td>
+                            <td><%= listedUser.email %></td>
+                            <td>
+                                <span class="role-badge"><%= listedUser.role_name %></span>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } else { %>
+        <p>No registered users were found.</p>
+    <% } %>
+
+    <p>
+        <a href="/dashboard" class="dashboard-action">Back to Dashboard</a>
+    </p>
+</main>
+
+<%- include('partials/footer') %>

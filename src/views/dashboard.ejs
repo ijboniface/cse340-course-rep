@@ -9,6 +9,12 @@
         <p><strong>Name:</strong> <%= name %></p>
         <p><strong>Email:</strong> <%= email %></p>
 
+        <% if (user && user.role_name === 'admin') { %>
+            <p>
+                <a href="/users" class="dashboard-action">Manage Users</a>
+            </p>
+        <% } %>
+
         <p>
             <a href="/" class="dashboard-action">Return to Home</a>
         </p>

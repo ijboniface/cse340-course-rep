@@ -2212,3 +2212,67 @@ main.edit-organization-page {
     outline: 2px solid var(--primary);
     outline-offset: 3px;
 }
+
+
+/* Admin Registered Users Page */
+.users-page {
+    max-width: 1000px;
+}
+
+.users-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 25px 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.users-table th,
+.users-table td {
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.users-table th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+.users-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.users-table tbody tr:hover {
+    background-color: #f4f7f6;
+}
+
+.users-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: #eaf3ed;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+@media (max-width: 600px) {
+    .users-table th,
+    .users-table td {
+        padding: 11px 12px;
+        font-size: 0.9rem;
+    }
+}

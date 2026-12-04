@@ -3,7 +3,8 @@ import { body, validationResult } from 'express-validator';
 
 import {
     createUser,
-    authenticateUser
+    authenticateUser,
+    getAllUsers
 } from '../models/users.js';
 
 // Validate registration form fields
@@ -187,7 +188,7 @@ const requireRole = (role) => {
 
         if (req.session.user.role_name !== role) {
             req.flash('error', 'You do not have permission to access this page.');
-            return res.redirect('/');
+            return res.redirect('/dashboard');
         }
 
         next();
@@ -202,6 +203,19 @@ const showDashboard = (req, res) => {
         name: user.name,
         email: user.email
     });
+};
+// Display all registered users (admin only)
+const showUsers = async (req, res, next) => {
+    try {
+        const users = await getAllUsers();
+
+        res.render('users', {
+            title: 'Registered Users',
+            users
+        });
+    } catch (error) {
+        next(error);
+    }
 };
 // Process logout
 const processLogout = (req, res, next) => {
@@ -225,5 +239,6 @@ export {
     processLogout,
     requireLogin,
     requireRole,
-    showDashboard
+    showDashboard,
+    showUsers
 };
