@@ -1,7 +1,19 @@
-﻿import express from 'express';
+import express from 'express';
 import upload from './middleware/upload.js';
 
 import { showHomePage } from './controllers/index.js';
+
+import {
+    showUserRegistrationForm,
+    processUserRegistrationForm,
+    registrationValidation,
+    showLoginForm,
+    processLoginForm,
+    processLogout,
+    requireLogin,
+    requireRole,
+    showDashboard
+} from './controllers/users.js';
 
 import {
     showOrganizationsPage,
@@ -37,21 +49,36 @@ import {
 const router = express.Router();
 
 // Home page
+// Home page
 router.get('/', showHomePage);
+
+// User registration routes
+router.get('/register', showUserRegistrationForm);
+router.post('/register', registrationValidation, processUserRegistrationForm);
+
+// User login and logout routes
+router.get('/login', showLoginForm);
+router.post('/login', processLoginForm);
+router.get('/logout', processLogout);
+
+// Protected dashboard route
+router.get('/dashboard', requireLogin, showDashboard);
 
 // Organization routes
 router.get('/organizations', showOrganizationsPage);
 router.get('/organization/:id', showOrganizationDetailsPage);
-router.get('/new-organization', showNewOrganizationForm);
+router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);
 router.post(
     '/new-organization',
+    requireRole('admin'),
     upload.single('logo'),
     organizationValidation,
     processNewOrganizationForm
 );
-router.get('/edit-organization/:id', showEditOrganizationForm);
+router.get('/edit-organization/:id', requireRole('admin'), showEditOrganizationForm);
 router.post(
     '/edit-organization/:id',
+    requireRole('admin'),
     upload.single('logo'),
     organizationValidation,
     processEditOrganizationForm
@@ -60,11 +87,12 @@ router.post(
 // Project routes
 router.get('/projects', showProjectsPage);
 router.get('/project/:id', showProjectDetailsPage);
-router.get('/new-project', showNewProjectForm);
-router.post('/new-project', projectValidation, processNewProjectForm);
-router.get('/edit-project/:id', showEditProjectForm);
+router.get('/new-project', requireRole('admin'), showNewProjectForm);
+router.post('/new-project', requireRole('admin'), projectValidation, processNewProjectForm);
+router.get('/edit-project/:id', requireRole('admin'), showEditProjectForm);
 router.post(
     '/edit-project/:id',
+    requireRole('admin'),
     projectValidation,
     processEditProjectForm
 );
@@ -72,13 +100,13 @@ router.post(
 // Category routes
 router.get('/categories', showCategoriesPage);
 router.get('/category/:id', showCategoryDetailsPage);
-router.get('/new-category', showNewCategoryForm);
-router.post('/new-category', processNewCategoryForm);
-router.get('/edit-category/:id', showEditCategoryForm);
-router.post('/edit-category/:id', processEditCategoryForm);
+router.get('/new-category', requireRole('admin'), showNewCategoryForm);
+router.post('/new-category', requireRole('admin'), processNewCategoryForm);
+router.get('/edit-category/:id', requireRole('admin'), showEditCategoryForm);
+router.post('/edit-category/:id', requireRole('admin'), processEditCategoryForm);
 
 // Category assignment routes
-router.get('/assign-categories/:projectId', showAssignCategoriesForm);
-router.post('/assign-categories/:projectId', processAssignCategoriesForm);
+router.get('/assign-categories/:projectId', requireRole('admin'), showAssignCategoriesForm);
+router.post('/assign-categories/:projectId', requireRole('admin'), processAssignCategoriesForm);
 
 export default router;

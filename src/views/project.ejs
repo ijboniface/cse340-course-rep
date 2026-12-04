@@ -1,4 +1,4 @@
-﻿<%- include('partials/header') %>
+<%- include('partials/header') %>
 
     <main class="container">
         <section class="project-details">
@@ -7,11 +7,13 @@
                 <%= projectDetails.title %>
             </h1>
 
-            <p class="edit-project-link">
-                <a href="/edit-project/<%= projectDetails.project_id %>">
-                    Edit Project
-                </a>
-            </p>
+            <% if (user && user.role_name === 'admin') { %>
+                <p class="edit-project-link">
+                    <a href="/edit-project/<%= projectDetails.project_id %>">
+                        Edit Project
+                    </a>
+                </p>
+            <% } %>
 
             <div class="project-information">
                 <p>
@@ -47,11 +49,13 @@
                         <p>No categories assigned to this project.</p>
                         <% } %>
 
-                            <p class="edit-categories-link">
-                                <a href="/assign-categories/<%= projectDetails.project_id %>">
-                                    Edit Categories
-                                </a>
-                            </p>
+                            <% if (user && user.role_name === 'admin') { %>
+                                <p class="edit-categories-link">
+                                    <a href="/assign-categories/<%= projectDetails.project_id %>">
+                                        Edit Categories
+                                    </a>
+                                </p>
+                            <% } %>
             </section>
 
             <section class="organization-information">

@@ -13,6 +13,15 @@ const flash = (req, res, next) => {
     }
 
     req.flash = (type, message) => {
+        // Restore flash storage if the session was regenerated
+        if (!req.session.flash) {
+            req.session.flash = {
+                success: [],
+                error: [],
+                warning: [],
+                info: []
+            };
+        }
         if (type && message !== undefined) {
             if (!req.session.flash[type]) {
                 req.session.flash[type] = [];

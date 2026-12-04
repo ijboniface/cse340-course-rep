@@ -1,4 +1,4 @@
-﻿import 'dotenv/config';
+import 'dotenv/config';
 
 import express from 'express';
 import session from 'express-session';
@@ -68,6 +68,8 @@ app.use((req, res, next) => {
 
 // Make NODE_ENV available to all EJS views
 app.use((req, res, next) => {
+    res.locals.isLoggedIn = Boolean(req.session && req.session.user);
+    res.locals.user = req.session.user || null;
     res.locals.NODE_ENV = NODE_ENV;
     next();
 });

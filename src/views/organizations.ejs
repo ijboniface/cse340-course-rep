@@ -3,9 +3,11 @@
 <main class="organizations-page">
 
     <div class="organizations-page__actions">
-        <a href="/new-organization" class="add-organization-button">
-            + Add New Organization
-        </a>
+        <% if (user && user.role_name === 'admin') { %>
+            <a href="/new-organization" class="add-organization-button">
+                + Add New Organization
+            </a>
+        <% } %>
     </div>
 
     <h1><%= title %></h1>

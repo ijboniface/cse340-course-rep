@@ -1989,3 +1989,226 @@ main.edit-organization-page {
 .projects-page .projects-grid > .project-card:hover h3 a {
     color: var(--accent);
 }
+
+/* Password visibility toggle */
+.password-field {
+    position: relative;
+    width: 185px;
+    max-width: 100%;
+}
+
+.password-field input[type="password"],
+.password-field input[type="text"] {
+    width: 100%;
+    padding-right: 50px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+    border: none;
+    background: transparent;
+    color: #62717d;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.password-toggle:hover {
+    background: #edf2ef;
+    color: #267653;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #267653;
+    outline-offset: 2px;
+}
+
+.password-toggle svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* =========================================
+   REGISTRATION PAGE STYLING
+   ========================================= */
+
+.auth-page {
+    max-width: 720px;
+    margin: 65px auto;
+}
+
+.auth-page h1 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.auth-page > p {
+    margin-bottom: 30px;
+    color: var(--muted);
+}
+
+.auth-form {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.auth-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.auth-form label {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.auth-form input[type="text"],
+.auth-form input[type="email"],
+.auth-form input[type="password"],
+.auth-form input[type="text"].password-input {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.auth-form input:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-color: var(--primary);
+}
+
+.auth-form .password-field {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+}
+
+.auth-form .password-field input[type="password"],
+.auth-form .password-field input[type="text"] {
+    width: 100%;
+    max-width: 350px;
+    padding-right: 50px;
+}
+
+.auth-form .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    box-shadow: none;
+}
+
+.auth-form .password-toggle:hover {
+    transform: translateY(-50%);
+    box-shadow: none;
+}
+
+.auth-form small {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.auth-form button[type="submit"] {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: var(--primary);
+    color: #ffffff;
+    border: 1px solid var(--primary);
+    border-radius: 7px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.auth-form button[type="submit"]:hover {
+    background-color: #19372f;
+    border-color: #19372f;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(36, 72, 63, 0.15);
+}
+
+.auth-form button[type="submit"]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.auth-page .error-messages {
+    max-width: 350px;
+    margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+    .auth-page {
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    .auth-form input[type="text"],
+    .auth-form input[type="email"],
+    .auth-form .password-field {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .auth-form button[type="submit"] {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+
+.dashboard-action {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: var(--primary);
+    color: #ffffff;
+    border: 1px solid var(--primary);
+    border-radius: 7px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.dashboard-action:hover {
+    background-color: #19372f;
+    color: #ffffff;
+    border-color: #19372f;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(36, 72, 63, 0.15);
+}
+
+.dashboard-action:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
