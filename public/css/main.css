@@ -2276,3 +2276,66 @@ main.edit-organization-page {
         font-size: 0.9rem;
     }
 }
+
+/* Dashboard bottom navigation */
+.dashboard-footer {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 30px 0 10px;
+}
+
+.dashboard-return-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: auto;
+    padding: 9px 17px;
+    min-height: 42px;
+    color: var(--primary);
+    background: #ffffff;
+    border: 1px solid var(--primary);
+    border-radius: 7px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: none;
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.dashboard-return-link:hover {
+    color: #ffffff;
+    background: var(--primary);
+    border-color: var(--primary);
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(36, 72, 63, 0.15);
+}
+
+.dashboard-return-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .dashboard-footer {
+        margin-top: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-return-link {
+        transition: none;
+    }
+
+    .dashboard-return-link:hover {
+        transform: none;
+    }
+}

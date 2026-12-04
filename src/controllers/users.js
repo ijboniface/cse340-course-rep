@@ -1,11 +1,12 @@
-import bcrypt from 'bcrypt';
 import { body, validationResult } from 'express-validator';
-
+import bcrypt from 'bcrypt';
 import {
     createUser,
     authenticateUser,
     getAllUsers
 } from '../models/users.js';
+
+import { getVolunteerProjects } from '../models/volunteers.js';
 
 // Validate registration form fields
 const registrationValidation = [
@@ -113,20 +114,31 @@ const processUserRegistrationForm = async (req, res, next) => {
     }
 };
 
+// Accept only valid internal project destinations
+const getSafeReturnTo = (value) => {
+    if (typeof value !== 'string') {
+        return null;
+    }
+
+    return /^\/project\/\d+$/.test(value) ? value : null;
+};
+
 // Display login form
 const showLoginForm = (req, res) => {
     const title = 'Login';
+    const returnTo = getSafeReturnTo(req.query.returnTo);
 
     if (req.query.loggedOut === '1') {
         req.flash('success', 'You have logged out successfully.');
     }
 
-    res.render('login', { title });
+    res.render('login', { title, returnTo: returnTo || '' });
 };
 
 // Process login form
 const processLoginForm = async (req, res, next) => {
     const { email, password } = req.body;
+    const returnTo = getSafeReturnTo(req.body.returnTo);
 
     try {
         const user = await authenticateUser(email, password);
@@ -156,7 +168,7 @@ const processLoginForm = async (req, res, next) => {
                     return next(saveErr);
                 }
 
-                return res.redirect('/dashboard');
+                return res.redirect(returnTo || '/dashboard');
             });
         });
 
@@ -195,14 +207,23 @@ const requireRole = (role) => {
     };
 };
 // Display the authenticated user's dashboard
-const showDashboard = (req, res) => {
-    const user = req.session.user;
+const showDashboard = async (req, res, next) => {
+    try {
+        const user = req.session.user;
 
-    res.render('dashboard', {
-        title: 'Dashboard',
-        name: user.name,
-        email: user.email
-    });
+        const volunteerProjects = await getVolunteerProjects(
+            user.user_id
+        );
+
+        res.render('dashboard', {
+            title: 'Dashboard',
+            name: user.name,
+            email: user.email,
+            volunteerProjects
+        });
+    } catch (error) {
+        next(error);
+    }
 };
 // Display all registered users (admin only)
 const showUsers = async (req, res, next) => {

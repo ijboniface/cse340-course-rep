@@ -34,6 +34,48 @@
                 </p>
             </div>
 
+            <% if (typeof user !== 'undefined' && user) { %>
+    <section class="volunteer-registration">
+        <h2>Volunteer Registration</h2>
+
+        <p>
+            <strong>Registered Volunteers:</strong>
+            <%= volunteerCount %>
+        </p>
+
+        <% if (isRegistered) { %>
+            <p class="alert success">
+                You are volunteering for this project. Thank you for your commitment!
+            </p>
+
+            <form
+                action="/project/<%= projectDetails.project_id %>/volunteer/remove"
+                method="POST"
+            >
+                <input
+                    type="hidden"
+                    name="returnTo"
+                    value="/project/<%= projectDetails.project_id %>"
+                >
+
+                <button type="submit" class="btn">
+                    Remove Me
+                </button>
+            </form>
+
+        <% } else { %>
+            <form
+                action="/project/<%= projectDetails.project_id %>/volunteer"
+                method="POST"
+            >
+                <button type="submit" class="btn">
+                    Volunteer for This Project
+                </button>
+            </form>
+        <% } %>
+    </section>
+<% } %>
+
             <section class="project-categories">
                 <h2>Categories</h2>
 

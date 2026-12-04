@@ -15,10 +15,89 @@
             </p>
         <% } %>
 
-        <p>
-            <a href="/" class="dashboard-action">Return to Home</a>
-        </p>
+
     </section>
+
+    <section class="volunteer-dashboard">
+        <h2>My Volunteer Projects</h2>
+
+        <% if (volunteerProjects && volunteerProjects.length > 0) { %>
+
+            <div class="volunteer-projects">
+
+                <% volunteerProjects.forEach(project => { %>
+
+                    <article class="volunteer-project-card">
+
+                        <h3>
+                            <a href="/project/<%= project.project_id %>">
+                                <%= project.title %>
+                            </a>
+                        </h3>
+
+                        <p>
+                            <strong>Organization:</strong>
+                            <%= project.organization_name %>
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            <%= project.location %>
+                        </p>
+
+                        <p>
+                            <strong>Project Date:</strong>
+                            <%= project.project_date
+                                ? new Date(project.project_date).toLocaleDateString('en-GB', { timeZone: 'UTC' })
+                                : 'Date unavailable' %>
+                        </p>
+
+                        <p class="alert success">
+                            You are volunteering for this project.
+                        </p>
+
+                        <form
+                            action="/project/<%= project.project_id %>/volunteer/remove"
+                            method="POST"
+                        >
+                            <input
+                                type="hidden"
+                                name="returnTo"
+                                value="/dashboard"
+                            >
+
+                            <button type="submit" class="btn">
+                                Remove Me
+                            </button>
+                        </form>
+
+                    </article>
+
+                <% }); %>
+
+            </div>
+
+        <% } else { %>
+
+            <p>
+                You have not signed up to volunteer for any projects yet.
+            </p>
+
+            <p>
+                <a href="/projects" class="dashboard-action">
+                    Explore Available Projects
+                </a>
+            </p>
+
+        <% } %>
+
+    </section>
+
+    <div class="dashboard-footer" role="navigation" aria-label="Dashboard navigation">
+        <a href="/" class="dashboard-return-link">
+            &larr; Return to Home
+        </a>
+    </div>
 </main>
 
 <%- include('partials/footer') %>

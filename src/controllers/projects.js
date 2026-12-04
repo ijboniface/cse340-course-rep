@@ -9,6 +9,10 @@ import {
 
 import { getAllOrganizations } from '../models/organizations.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
+import {
+    isUserRegistered,
+    getVolunteerCount
+} from '../models/volunteers.js';
 
 const projectValidation = [
     body('title')
@@ -65,12 +69,24 @@ const showProjectDetailsPage = async (req, res, next) => {
         }
 
         const categories = await getCategoriesByProjectId(projectId);
+
+        const userId = req.session?.user?.user_id;
+
+        const [isRegistered, volunteerCount] = await Promise.all([
+            userId
+                ? isUserRegistered(userId, projectId)
+                : Promise.resolve(false),
+            getVolunteerCount(projectId)
+        ]);
+
         const title = projectDetails.title;
 
         res.render('project', {
             title,
             projectDetails,
-            categories
+            categories,
+            isRegistered,
+            volunteerCount
         });
     } catch (err) {
         next(err);
